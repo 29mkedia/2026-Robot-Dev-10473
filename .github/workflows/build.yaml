@@ -10,15 +10,13 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container: wpilib/roborio-cross-ubuntu:2026-22.04-py314
+    container: wpilib/roborio-cross-ubuntu:2025-24.04
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
 
       - name: Build with Gradle
-        env:
-          JAVA_HOME: /usr/lib/jvm/java-25-openjdk-amd64
         run: ./gradlew build
 
       # - name: Notify Slack on Failure
